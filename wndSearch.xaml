@@ -1,0 +1,26 @@
+﻿<Window x:Class="Search.wndSearch"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Search"
+        mc:Ignorable="d"
+        Title="wndSearch" Height="450" Width="800">
+    <Grid>
+        <DataGrid x:Name="InvoicesDataGrid" AutoGenerateColumns="False" d:ItemsSource="{d:SampleData ItemCount=0}" Margin="0,155,0,0" SelectionMode="Single" SelectionUnit="FullRow" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Invoice Number" Binding="{Binding sInvoiceID}" Width="*"/>
+                <DataGridTextColumn Header="Date" Binding="{Binding sInvoiceDate}" Width="*"/>
+                <DataGridTextColumn Header="Total Cost" Binding="{Binding dInvoiceTotalCost, StringFormat=C}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <ComboBox x:Name="InvoiceIDComboBox"  HorizontalAlignment="Left" Margin="20,42,0,0" VerticalAlignment="Top" Width="120" SelectionChanged="ComboBox_SelectionChanged"/>
+        <DatePicker x:Name="InvoiceDatePicker" HorizontalAlignment="Left" Margin="170,39,0,0" VerticalAlignment="Top" FontWeight="Bold" SelectedDateChanged="InvoiceDatePicker_SelectedDateChanged"/>
+        <ComboBox x:Name="InvoiceTotalCostComboBox" ItemStringFormat="C" HorizontalAlignment="Left" Margin="310,41,0,0" VerticalAlignment="Top" Width="120" SelectionChanged="InvoiceTotalCostComboBox_SelectionChanged"/>
+        <Button x:Name="SelectInvoiceButton" Content="Select Invoice" HorizontalContentAlignment="Center" HorizontalAlignment="Left" Margin="550,42,0,0" VerticalAlignment="Top" FontSize="12" Width="98" Click="SelectInvoiceButton_Click"/>
+        <Button x:Name="ClearSelectionButton" Content="Clear Selection" HorizontalContentAlignment="Center" HorizontalAlignment="Left" Margin="670,42,0,0" VerticalAlignment="Top" Width="98" Click="ClearSelectionButton_Click"/>
+        <Label Content="Select Invoice ID:" HorizontalAlignment="Left" Margin="20,15,0,0" VerticalAlignment="Top" Width="120"/>
+        <Label Content="Select Total Cost:" HorizontalAlignment="Left" Margin="310,15,0,0" VerticalAlignment="Top" Width="120"/>
+
+    </Grid>
+</Window>
